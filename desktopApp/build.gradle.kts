@@ -38,7 +38,7 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(17)
+    jvmToolchain(21)
 }
 
 // The desktop build reads its own identity from this resource; jpackage launchers and the uber jar cannot pass
@@ -164,6 +164,12 @@ tasks
 
 compose.desktop {
     application {
+        // Compose 默认用启动 Gradle 的 JDK 打包。外观设置里的 backdrop 使用 Java 21 字节码，CI 的 JDK 17 无法加载。
+        javaHome =
+            javaToolchains
+                .launcherFor(java.toolchain)
+                .get()
+                .metadata.installationPath.asFile.absolutePath
         mainClass = "com.github.zly2006.zhihu.desktop.MainKt"
 
         buildTypes.release.proguard {

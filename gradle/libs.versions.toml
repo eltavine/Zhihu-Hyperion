@@ -70,7 +70,7 @@ kotlinx-serialization = "1.11.0"
 backdrop = "2.0.1"
 coil = "3.6.3"
 hanlp = "portable-1.8.6"
-# Desktop runtime is linked from JDK 17; JavaFX 22+ requires a newer JDK, so stay on the 21 LTS line.
+# Keep JavaFX on the same LTS line as the desktop runtime.
 javafx = "21.0.12"
 jsoup = "1.23.2"
 junit4 = "4.13.2"
