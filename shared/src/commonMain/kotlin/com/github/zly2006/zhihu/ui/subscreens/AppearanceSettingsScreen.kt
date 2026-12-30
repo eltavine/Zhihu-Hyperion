@@ -146,6 +146,8 @@ import com.github.zly2006.zhihu.ui.components.normalizedAnswerSwitchSensitivity
 import com.github.zly2006.zhihu.ui.components.pageTurnViewportWithGuide
 import com.github.zly2006.zhihu.ui.components.rememberObservedSetting
 import com.github.zly2006.zhihu.ui.components.rememberPageTurnTarget
+import com.github.zly2006.zhihu.video.IN_APP_VIDEO_PREFERENCE_KEY
+import com.github.zly2006.zhihu.video.isInAppVideoPlaybackSupported
 import kotlinx.coroutines.delay
 import org.koin.compose.koinInject
 import kotlin.math.abs
@@ -839,6 +841,24 @@ fun AppearanceSettingsScreen(
             SettingItemGroup(
                 title = "回答页",
             ) {
+                if (isInAppVideoPlaybackSupported) {
+                    var playInApp by remember(settings) {
+                        mutableStateOf(settings.getBoolean(IN_APP_VIDEO_PREFERENCE_KEY, true))
+                    }
+                    SettingItemWithSwitch(
+                        title = { Text("在应用内播放视频") },
+                        icon = { Icon(AppIcons.PlayArrow, contentDescription = null) },
+                        description = { Text("关闭后可在浏览器中播放知乎视频。") },
+                        checked = playInApp,
+                        onCheckedChange = {
+                            playInApp = it
+                            settings.putBoolean(IN_APP_VIDEO_PREFERENCE_KEY, it)
+                        },
+                        settingKey = IN_APP_VIDEO_PREFERENCE_KEY,
+                        highlightedKey = settingKey,
+                        bringIntoViewRequester = requesterFor(IN_APP_VIDEO_PREFERENCE_KEY),
+                    )
+                }
                 val articleUseWebview = remember {
                     mutableStateOf(settings.getBoolean(ARTICLE_USE_WEBVIEW_PREFERENCE_KEY, false))
                 }

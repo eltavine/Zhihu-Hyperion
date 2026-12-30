@@ -47,6 +47,7 @@ import com.github.zly2006.zhihu.icons.AppIcons
 import com.github.zly2006.zhihu.icons.Icon
 import com.github.zly2006.zhihu.navigation.LocalNavigator
 import com.github.zly2006.zhihu.navigation.Video
+import com.github.zly2006.zhihu.platform.SettingsStore
 import com.github.zly2006.zhihu.platform.rememberExternalUrlOpener
 import org.koin.compose.koinInject
 
@@ -54,6 +55,7 @@ import org.koin.compose.koinInject
 @Composable
 fun VideoScreen(video: Video) {
     val accountStore = koinInject<ZhihuAccountStore>()
+    val settings = koinInject<SettingsStore>()
     val viewModel = viewModel { VideoViewModel(video.id, accountStore) }
     val navigator = LocalNavigator.current
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
@@ -68,7 +70,7 @@ fun VideoScreen(video: Video) {
                 TextButton(onClick = viewModel::load) { Text("重试") }
             }
 
-            is VideoState.Ready -> if (isInAppVideoPlaybackSupported) {
+            is VideoState.Ready -> if (isInAppVideoPlaybackSupported && settings.getBoolean(IN_APP_VIDEO_PREFERENCE_KEY, true)) {
                 InAppVideoPlayer(video.id, state.playUrl)
             } else {
                 val openExternalUrl = rememberExternalUrlOpener()

@@ -80,6 +80,8 @@ import com.github.zly2006.zhihu.ui.components.pageTurnViewportWithGuide
 import com.github.zly2006.zhihu.ui.components.rememberPageTurnTarget
 import com.github.zly2006.zhihu.update.CHECK_NIGHTLY_UPDATES_PREFERENCE_KEY
 import com.github.zly2006.zhihu.update.GITHUB_ACCELERATION_PREFERENCE_KEY
+import com.github.zly2006.zhihu.video.IN_APP_VIDEO_PREFERENCE_KEY
+import com.github.zly2006.zhihu.video.isInAppVideoPlaybackSupported
 import org.koin.compose.koinInject
 
 const val SETTINGS_SEARCH_INPUT_TAG = "settingsSearch.input"
@@ -190,6 +192,9 @@ private val settingsSearchEntries = buildList {
     add(appearanceEntry("appearance.creationEntryPosition", "发布入口位置", "选择悬浮按钮、顶部导航或底部导航，减少阅读遮挡。", CREATION_ENTRY_POSITION_PREFERENCE_KEY, listOf("发布", "创作", "提问", "想法", "悬浮按钮", "导航")))
     add(appearanceEntry("appearance.showRefreshFab", "显示刷新 FAB 按钮", "控制首页和列表的浮动刷新按钮。", "showRefreshFab", listOf("刷新按钮", "浮动按钮")))
     add(appearanceEntry("appearance.feedCardStyle", "信息流样式", "切换卡片或分割线样式。", "feedCardStyle", listOf("Feed", "列表样式", "卡片样式", "分割线")))
+    if (isInAppVideoPlaybackSupported) {
+        add(appearanceEntry("appearance.inAppVideo", "在应用内播放视频", "关闭后可在浏览器中播放知乎视频。", IN_APP_VIDEO_PREFERENCE_KEY, listOf("播放器")))
+    }
     add(appearanceEntry("appearance.webviewRender", "使用 WebView 显示文章", "切换文章、回答、想法正文渲染方式。", ARTICLE_USE_WEBVIEW_PREFERENCE_KEY))
     add(appearanceEntry("appearance.titleAutoHide", "自动隐藏回答标题", "阅读时自动收起顶部标题。", "titleAutoHide", listOf("标题栏")))
     add(appearanceEntry("appearance.autoHideArticleBottomBar", "自动隐藏回答底部按钮", "滚动阅读时自动隐藏底部操作栏。", "autoHideArticleBottomBar"))

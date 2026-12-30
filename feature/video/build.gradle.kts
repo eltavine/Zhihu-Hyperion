@@ -48,6 +48,9 @@ kotlin {
             implementation(libs.androidx.media3.ui.compose.material3)
             implementation(libs.jetbrains.lifecycle.runtime.compose)
         }
+        iosMain.dependencies {
+            implementation(libs.jetbrains.lifecycle.runtime.compose)
+        }
         jvmTest.dependencies {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.ktor.client.mock)

@@ -19,6 +19,8 @@ package com.github.zly2006.zhihu.video
 
 import androidx.compose.runtime.Composable
 
+const val IN_APP_VIDEO_PREFERENCE_KEY = "inAppVideoPlayback"
+
 /** 不支持的平台在视频页交给浏览器播放。 */
 expect val isInAppVideoPlaybackSupported: Boolean
 
