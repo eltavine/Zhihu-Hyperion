@@ -42,7 +42,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ComposeUIViewController
 import coil3.compose.AsyncImagePainter
+import coil3.compose.LocalPlatformContext
 import coil3.compose.rememberAsyncImagePainter
+import coil3.request.ImageRequest
 import com.github.zly2006.zhihu.ui.components.OpenImagePreviewContent
 import kotlinx.coroutines.launch
 import me.saket.telephoto.zoomable.ZoomableContentLocation
@@ -92,13 +94,25 @@ actual fun rememberImageGalleryOpener(): ImageGalleryOpener {
                                     onOpenInBrowser = { openExternalUrl(it) },
                                 ) { url, onClick, onLongClick, onPageSwipeEnabledChange ->
                                     val zoomableState = rememberZoomableState()
-                                    val painter = rememberAsyncImagePainter(url)
+                                    val context = LocalPlatformContext.current
+                                    val request = remember(context, url) {
+                                        ImageRequest
+                                            .Builder(context)
+                                            .data(url)
+                                            // 正文的静态首帧可能已在内存中，预览仍需从原始数据判断是否为动图。
+                                            .memoryCacheKeyExtra("gallery", "animated")
+                                            .decoderFactory(GalleryGif)
+                                            .build()
+                                    }
+                                    val painter = rememberAsyncImagePainter(request)
                                     val painterState by painter.state.collectAsState()
-                                    LaunchedEffect(painterState) {
-                                        if (painterState is AsyncImagePainter.State.Success) {
+                                    val success = painterState as? AsyncImagePainter.State.Success
+                                    LaunchedEffect(success) {
+                                        if (success != null) {
                                             zoomableState.setContentLocation(
                                                 ZoomableContentLocation.scaledInsideAndCenterAligned(painter.intrinsicSize),
                                             )
+                                            (success.result.image as? GalleryGif)?.play()
                                         }
                                     }
                                     // 放大后左右拖动是在移动图片，暂停翻页。
